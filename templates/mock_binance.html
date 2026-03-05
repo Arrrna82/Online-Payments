@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Binance Pay (Sandbox Mock)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0b0e11] min-h-screen flex items-center justify-center font-sans text-white">
+
+    <div class="bg-[#1e2329] p-8 rounded-xl shadow-2xl w-full max-w-md text-center border border-gray-800">
+        <div class="text-[#fcd535] text-5xl mb-4">
+            <i class="fab fa-bitcoin"></i> </div>
+        <h1 class="text-2xl font-bold mb-2">Binance Pay (Әзірлеуді модельдеу ортасы)</h1>
+        <p class="text-gray-400 mb-6 text-sm">Кәсіпорынның біліктілік шектеулеріне байланысты, ол қазіргі уақытта сынақ шлюзі кезеңінде.</p>
+
+        <div class="bg-[#2b3139] rounded-lg p-4 mb-6 text-left">
+            <div class="flex justify-between mb-2">
+                <span class="text-gray-400">Тапсырыс нөмірі:</span>
+                <span class="font-mono">{{ order.order_sn }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-400">Төлем сомасы:</span>
+                <span class="text-[#fcd535] font-bold">~ {{ order.amount_kzt }} KZT (USDT номиналымен)</span>
+            </div>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="w-full bg-[#fcd535] hover:bg-[#f0c724] text-black font-bold py-3 rounded-lg transition-colors">
+                Модельденген төлемды аяқтау
+            </button>
+        </form>
+
+        <button onclick="history.back()" class="w-full mt-4 text-gray-400 hover:text-white py-2 text-sm transition-colors">
+            Болдырмау
+        </button>
+    </div>
+
+</body>
+</html>
